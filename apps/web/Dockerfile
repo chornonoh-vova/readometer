@@ -4,7 +4,7 @@
 # "packageManager" in the root package.json (which CI reads). Keep all four in
 # step: a different bun can rewrite the pruned bun.lock, and --frozen-lockfile
 # then fails the build. Dependabot bumps tag and digest together.
-FROM oven/bun:1.4.5@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f145615f62b2ee18 AS base
+FROM oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8 AS base
 ENV TURBO_TELEMETRY_DISABLED=1 \
     DO_NOT_TRACK=1
 WORKDIR /app
@@ -48,7 +48,7 @@ RUN --mount=type=secret,id=site-key,env=VITE_TURNSTILE_SITE_KEY \
 # root; this one runs unprivileged, so nginx.conf is replaced with one that
 # runs as the `nginx` user (see the header of that file) and the server
 # listens on 8080.
-FROM nginx:1.31.10@sha256:a786635fd3c7b9a57ea089ab1c0713e510f3b548b65fe699ce3d59e4a926b37e AS runner
+FROM nginx:1.31.11@sha256:b7045cf4e8f06ed868be035be6769cf74868104a44c0f137edb65385c9ebbae1 AS runner
 USER nginx
 # From the build context, not from `builder`: this is checked-in configuration
 # rather than build output. turbo.json keeps nginx/** (and this Dockerfile) out
